@@ -1,0 +1,27 @@
+pipeline_name: "ZEDI_Databricks_Lakeflow_Pipeline"
+environment: "production"
+ 
+source:
+  type: "postgres"
+  host: "${POSTGRES_HOST:-localhost}"
+  port: "${POSTGRES_PORT:-5432}"
+  database: "${POSTGRES_DB:-postgres}"
+  user: "${POSTGRES_USER:-postgres}"
+  password: "${POSTGRES_PASSWORD:-postgres}"
+  driver: "org.postgresql.Driver"
+ 
+target:
+  catalog: "hive_metastore"
+  bronze_schema: "bronze"
+  silver_schema: "silver"
+  gold_schema: "gold"
+ 
+tables:
+  - name: "ppsbackend_transactions"
+    schema: "payments"
+    incremental_column: "cre_dt"
+    load_type: "incremental"
+  - name: "ppsbackend_accounts"
+    schema: "payments"
+    incremental_column: "cre_dt"
+    load_type: "incremental"
